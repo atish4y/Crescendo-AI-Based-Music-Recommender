@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Environment
+.env
+venv/
+env/
+ENV/
+
+# Databases
+*.sqlite3
+*.db
+
+# Dataset/Large files
+*.csv
+*.pt
+*.pth
+
+# Node/React
+node_modules/
+dist/
+.vite/
+*.local
+
+# IDE
+.vscode/
+.idea/
+.DS_Store

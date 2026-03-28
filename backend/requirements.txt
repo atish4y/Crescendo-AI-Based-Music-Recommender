@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+spotipy
+torch
+sqlmodel
+python-dotenv
+httpx
+pytest
