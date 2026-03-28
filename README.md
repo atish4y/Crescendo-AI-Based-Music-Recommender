@@ -2,18 +2,48 @@
 
 Crescendo is a fully standalone, full-stack music recommendation system powered by Reinforcement Learning. It ditches the restrictions of external APIs (like Spotify's recommendation endpoints) and relies entirely on local datasets and a custom Deep Q-Network (DQN) to generate personalized music blends.
 
+---
+
+## ✨ Core Application Features
+
+### 👥 Secure Multi-User System
+- **Profile Switching:** Seamlessly switch between different listener profiles.
+- **PIN Protection:** Each profile is secured by an encrypted PIN, ensuring individualized taste profiles and recommendation integrity.
+
+### 🔀 The Blend Network
+- **Social Integration:** Send and accept "Blend Requests" with other registered users. 
+- **Taste Merging:** When you blend with a friend, Crescendo mathematically merges both RL taste profiles to recommend songs that satisfy both listeners simultaneously. 
+
+### 🎶 Save & Skip Interaction Engine
+- Discovering music revolves around intuitive **Save** and **Skip** actions on the built-in Spotify player.
+- Every action you take directly impacts your taste profile and feeds immediately into the Reinforcement Learning model.
+
+### 📊 Live Vibe & Mood Radar
+- **Visualized Taste:** A beautiful, real-time Radar Chart (built with Recharts) that instantly visually morphs according to your mood.
+- It maps continuous audio features (like *Acousticness, Danceability, Energy, Liveness, and Valence*) so you can visually see how your tastes are evolving.
+
+### 🎨 Dynamic Ambient Customization
+- **Intelligent Theming:** The application utilizes a premium "glassmorphic" user interface.
+- As new tracks play, the background ambient glow automatically extracts and matches the primary color palette of the current track's album artwork, wrapping your session in a customized mood.
+
+---
+
 ## 🧠 Reinforcement Learning (RL) Concept Used
 
-**Deep Q-Network (DQN)**
-The core AI of Crescendo operates on a Deep Q-Network (DQN) architecture built with PyTorch. Here is how the problem is mapped to the RL domain:
+**Deep Q-Network (DQN)**  
+The core AI of Crescendo operates on a Deep Q-Network (DQN) architecture built with PyTorch. Here is exactly how the user experience is mapped to the RL domain:
 
-1. **Agent:** Our recommender model mapping user states to song recommendations.
-2. **Environment:** The music catalog (offline Kaggle dataset: `f_dataset.csv` / `final_clean_dataset.csv`) consisting of various audio features (acousticness, danceability, energy, etc.).
-3. **State:** The current user profile represented as a continuous vector based on their listening history and genre preferences.
-4. **Action:** Recommending a specific song to the user.
-5. **Reward Function:** Positive rewards for "Liked/Saved" actions and negative rewards for "Skipped" actions.
-6. **Exploration vs. Exploitation:** The system uses an **Epsilon-Greedy policy** (`eps_decay`) to balance suggesting safe, known favorites vs. exploring new genres.
-7. **Replay Memory:** Experiences `(state, action, reward, next_state)` are stored in a buffer (`ReplayMemory`) and sampled in mini-batches to stably train the Q-network via gradient descent (MSE Loss).
+1. **Agent:** Our PyTorch neural network that maps user states to the highest-predicted Q-value actions (song recommendations).
+2. **Environment:** The vast music catalog (offline Kaggle dataset: `f_dataset.csv` / `final_clean_dataset.csv`) consisting of various multi-dimensional audio features.
+3. **State:** The current user profile, represented as a continuous tensor combining their historical genre preferences and dynamic mood features.
+4. **Action:** Selecting and outputting a specific song track for the user to listen to.
+5. **Reward System:**  
+   - **`+1.0` Reward:** User hit **"Save/Like"** (Reinforces the agent to exploit similar acoustic vectors).
+   - **`-1.0` Penalty:** User hit **"Skip"** (Penalizes the state-action pair, forcing the agent to adapt away from that vector).
+6. **Exploration vs. Exploitation:** The system uses an **Epsilon-Greedy policy** (`eps_decay`). When epsilon is high, the AI deliberately "explores" wild, unknown genres randomly to gauge your reaction. Over time, epsilon decays, and the AI "exploits" to heavily recommend your proven favorite styles.
+7. **Replay Memory:** Your listening sessions `(state, action, reward, next_state)` are stored in an experience buffer (`ReplayMemory`). The backend samples mini-batches from this buffer to stably train the Q-network continuously via gradient descent (MSE Loss), ensuring it learns deeply without forgetting past tastes.
+
+---
 
 ## 🛠️ Tech Stack & Dependencies
 
